@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name">Greenly</string>
+
+    <!-- Geral -->
+    <string name="voltar">Voltar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="remover">Remover</string>
+    <string name="funcao_nao_implementada">Esta função ainda não foi implementada</string>
+    <string name="foto_de">Foto de %1$s</string>
+
+    <!-- Status -->
+    <string name="status_saudavel">Saudável</string>
+    <string name="status_atencao">Atenção</string>
+    <string name="status_critico">Crítico</string>
+
+    <!-- Tela: Minhas plantas -->
+    <string name="titulo_minhas_plantas">Minhas Plantas</string>
+    <string name="aba_minhas_plantas">Minhas plantas</string>
+    <string name="aba_locais">Locais</string>
+    <string name="adicionar_planta">Adicionar planta</string>
+    <string name="lista_vazia">Você ainda não tem plantas</string>
+
+    <!-- Tela: Detalhes da planta -->
+    <string name="aba_visao_geral">Visão geral</string>
+    <string name="aba_sobre_planta">Sobre a planta</string>
+    <string name="proxima_rega">Próxima Rega</string>
+    <string name="proxima_adubacao">Próxima Adubação</string>
+    <string name="concluido">Concluído</string>
+    <string name="tempo_agora">Agora!</string>
+    <string name="tempo_com_dias">%1$dd %2$02dh %3$02dm %4$02ds</string>
+    <string name="tempo_sem_dias">%1$02dh %2$02dm %3$02ds</string>
+
+    <!-- Lembretes -->
+    <string name="lembrete_ativar">Ativar lembrete: %1$s</string>
+    <string name="lembrete_desativar">Desativar lembrete: %1$s</string>
+    <string name="lembrete_ativado">Lembrete ativado</string>
+    <string name="lembrete_desativado">Lembrete desativado</string>
+    <string name="permissao_notificacao_negada">Sem a permissão de notificações não é possível ativar o lembrete</string>
+    <string name="canal_lembretes_nome">Lembretes de cuidados</string>
+    <string name="notif_titulo_rega">Hora de regar!</string>
+    <string name="notif_texto_rega">%1$s precisa de água.</string>
+    <string name="notif_titulo_adubacao">Hora de adubar!</string>
+    <string name="notif_texto_adubacao">%1$s precisa de adubo.</string>
+
+    <!-- Adicionar / remover da coleção -->
+    <string name="adicionar_as_minhas_plantas">Adicionar às minhas plantas</string>
+    <string name="remover_das_minhas_plantas">Remover das minhas plantas</string>
+    <string name="nao_adicionada_info">Adicione esta planta às suas plantas para acompanhar a rega e a adubação.</string>
+    <string name="escolha_local_titulo">Escolha o local da planta</string>
+    <string name="planta_adicionada">%1$s adicionada às suas plantas</string>
+    <string name="planta_removida">%1$s removida das suas plantas</string>
+    <string name="confirmar_remocao_titulo">Remover planta?</string>
+    <string name="confirmar_remocao_mensagem">%1$s será removida das suas plantas e os lembretes serão cancelados.</string>
+
+    <!-- Sobre a planta -->
+    <string name="titulo_descricao">Descrição</string>
+    <string name="titulo_detalhes">Detalhes</string>
+    <string name="titulo_similares">Plantas Similares</string>
+    <string name="detalhe_nome_cientifico">Nome Científico</string>
+    <string name="detalhe_familia">Família</string>
+    <string name="detalhe_origem">Origem</string>
+    <string name="detalhe_tipo">Tipo</string>
+    <string name="detalhe_porte">Porte</string>
+    <string name="detalhe_luminosidade">Luminosidade</string>
+    <string name="detalhe_rega">Rega</string>
+    <string name="detalhe_dificuldade">Dificuldade</string>
+</resources>

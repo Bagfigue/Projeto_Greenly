@@ -1,0 +1,13 @@
+<resources>
+    <!-- O design do Greenly é sempre escuro/verde, então usamos o tema Dark fixo. -->
+    <style name="Theme.Greenly" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/verde_fundo</item>
+        <item name="android:colorBackground">@color/verde_fundo</item>
+        <item name="colorPrimary">@color/verde_selecionado</item>
+        <item name="colorSurface">@color/verde_superficie</item>
+        <item name="colorOnSurface">@color/texto_primario</item>
+        <item name="android:textColorPrimary">@color/texto_primario</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

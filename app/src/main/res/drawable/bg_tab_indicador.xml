@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pílula que marca a aba selecionada (com 4dp de respiro dentro do trilho). -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="4dp">
+    <shape android:shape="rectangle">
+        <solid android:color="@color/verde_selecionado" />
+        <corners android:radius="20dp" />
+    </shape>
+</inset>

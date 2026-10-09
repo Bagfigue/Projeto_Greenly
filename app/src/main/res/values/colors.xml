@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta extraída do design (Figma) -->
+    <color name="verde_fundo">#FF2E592E</color>
+    <color name="verde_superficie">#FF1A301A</color>
+    <color name="verde_trilho">#FF264626</color>
+    <color name="verde_selecionado">#FF5D875D</color>
+    <color name="verde_contador">#FF376E37</color>
+    <color name="verde_valor">#FF7ACB7A</color>
+
+    <color name="texto_primario">#FFE6E1E5</color>
+    <color name="texto_secundario">#FFCAC4D0</color>
+
+    <color name="lavanda">#FFE8DEF8</color>
+    <color name="roxo_escuro">#FF381E72</color>
+    <color name="erro_texto">#FFFFB4AB</color>
+    <color name="botao_sobre_imagem">#66000000</color>
+
+    <!-- Chips de status e local -->
+    <color name="status_saudavel_borda">#FF2E8B3A</color>
+    <color name="status_atencao_fundo">#FF4A5016</color>
+    <color name="status_atencao_borda">#FF8A9A1E</color>
+    <color name="status_critico_fundo">#FF4A2A22</color>
+    <color name="status_critico_borda">#FF8C3B2B</color>
+    <color name="chip_local_fundo">#FF323A30</color>
+</resources>

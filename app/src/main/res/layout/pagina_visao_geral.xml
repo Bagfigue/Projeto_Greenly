@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/espaco_medio"
+        android:paddingBottom="@dimen/espaco_grande">
+
+        <!-- Só aparece quando a planta está na coleção -->
+        <LinearLayout
+            android:id="@+id/grupo_cuidados"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/card_rega"
+                layout="@layout/card_cuidado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <include
+                android:id="@+id/card_adubacao"
+                layout="@layout/card_cuidado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_medio" />
+        </LinearLayout>
+
+        <!-- Só aparece quando a planta NÃO está na coleção -->
+        <TextView
+            android:id="@+id/texto_nao_adicionada"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:padding="@dimen/espaco_grande"
+            android:text="@string/nao_adicionada_info"
+            android:textColor="@color/texto_primario"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botao_adicionar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="@dimen/espaco_grande"
+            android:text="@string/adicionar_as_minhas_plantas"
+            android:textColor="@color/roxo_escuro"
+            android:visibility="gone"
+            app:backgroundTint="@color/lavanda"
+            app:cornerRadius="28dp"
+            app:icon="@drawable/ic_add"
+            app:iconTint="@color/roxo_escuro" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botao_remover"
+            style="@style/Widget.Material3.Button.OutlinedButton.Icon"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="@dimen/espaco_grande"
+            android:text="@string/remover_das_minhas_plantas"
+            android:textColor="@color/erro_texto"
+            android:visibility="gone"
+            app:cornerRadius="28dp"
+            app:icon="@drawable/ic_delete"
+            app:iconTint="@color/erro_texto"
+            app:strokeColor="@color/erro_texto" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

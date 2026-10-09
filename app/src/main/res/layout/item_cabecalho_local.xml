@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cabeçalho de seção na aba "Locais". -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/titulo"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/espaco_pequeno"
+    android:accessibilityHeading="true"
+    android:textAppearance="@style/TextAppearance.Greenly.TituloCard"
+    tools:text="Sala" />

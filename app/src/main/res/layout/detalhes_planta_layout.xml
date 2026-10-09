@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/verde_fundo"
+    tools:context=".DetalhesPlanta">
+
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/verde_fundo"
+        app:elevation="0dp"
+        app:liftOnScroll="false">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            app:layout_scrollFlags="scroll">
+
+            <ImageView
+                android:id="@+id/imagem_planta"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                tools:ignore="ContentDescription"
+                tools:src="@drawable/samambaia" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/header_image_gradient_green" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:orientation="vertical"
+                android:padding="@dimen/espaco_medio">
+
+                <TextView
+                    android:id="@+id/nome_planta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:textAppearance="@style/TextAppearance.Greenly.Titulo"
+                    android:textSize="36sp"
+                    tools:text="Samambaia" />
+
+                <TextView
+                    android:id="@+id/nome_cientifico"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="16sp"
+                    android:textStyle="italic"
+                    tools:text="Nephrolepis exaltata" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/grupo_tags"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:chipSpacingHorizontal="@dimen/espaco_pequeno"
+                    app:chipSpacingVertical="@dimen/espaco_pequeno" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Abas: Visão geral | Sobre a planta -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tab_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/espaco_medio"
+        android:background="@drawable/bg_trilho"
+        app:tabGravity="fill"
+        app:tabIndicator="@drawable/bg_tab_indicador"
+        app:tabIndicatorAnimationMode="elastic"
+        app:tabIndicatorColor="@color/verde_selecionado"
+        app:tabIndicatorFullWidth="true"
+        app:tabIndicatorGravity="stretch"
+        app:tabMode="fixed"
+        app:tabRippleColor="@android:color/transparent"
+        app:tabSelectedTextColor="@color/texto_primario"
+        app:tabTextAppearance="@style/TextAppearance.Greenly.Aba"
+        app:tabTextColor="@color/texto_secundario" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/view_pager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+    <!-- Botão voltar sempre visível, por cima da foto -->
+    <ImageButton
+        android:id="@+id/botao_voltar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="@dimen/espaco_medio"
+        android:background="@drawable/bg_botao_voltar"
+        android:contentDescription="@string/voltar"
+        android:src="@drawable/ic_voltar" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

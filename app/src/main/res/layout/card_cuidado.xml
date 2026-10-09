@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Card de cuidado (rega / adubação): título, sino, contagem, barra e botão. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card"
+    android:orientation="vertical"
+    android:padding="@dimen/espaco_grande">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/titulo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:textAppearance="@style/TextAppearance.Greenly.TituloCard"
+            tools:text="Próxima Rega" />
+
+        <ImageButton
+            android:id="@+id/botao_lembrete"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_notificacao"
+            app:tint="@color/cor_lembrete"
+            tools:ignore="ContentDescription" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tempo_restante"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaco_pequeno"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.Greenly.Rotulo"
+        android:textSize="16sp"
+        tools:text="2d 4h" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/progresso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaco_medio"
+        android:max="100"
+        app:indicatorColor="@color/lavanda"
+        app:trackColor="@color/verde_fundo"
+        app:trackCornerRadius="6dp"
+        app:trackThickness="12dp"
+        tools:progress="60" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/botao_concluido"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="@dimen/espaco_medio"
+        android:text="@string/concluido"
+        android:textColor="@color/texto_primario"
+        app:backgroundTint="@color/verde_fundo"
+        app:cornerRadius="28dp" />
+</LinearLayout>
