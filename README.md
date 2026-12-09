@@ -1,64 +1,73 @@
 # Greenly 🌱
 
-Aplicativo Android (Kotlin + Views em XML) para cuidar das plantas de casa: ver a coleção,
-acompanhar quando regar/adubar cada planta, receber lembretes e descobrir plantas similares.
+Aplicativo Android para descobrir espécies de plantas e organizar uma coleção pessoal. O Greenly consulta a API Perenual para apresentar nome popular e científico, imagem, descrição, origem, família, luminosidade e informações de rega. É possível pesquisar espécies, abrir seus detalhes e adicioná-las à coleção local.
 
-> Disciplina Programação Mobile 1 — **Parcial: Android Views (XML), navegação + Intent**.
+## Tecnologias e arquitetura
 
-## Como rodar
+- Kotlin e Jetpack Compose: todas as telas são Compose, em uma única `MainActivity`, sem layouts XML.
+- Navigation 3: navegação entre coleção, pesquisa e detalhes.
+- ViewModel + StateFlow: gerenciamento do estado da interface.
+- Coroutines (`viewModelScope`): operações assíncronas.
+- Repository + Retrofit + OkHttp: acesso à Perenual.
+- kotlinx.serialization: desserialização das respostas da API e serialização do modelo de planta.
+- Coil: carregamento de imagens remotas.
 
-1. Abra a pasta do projeto no **Android Studio** e aguarde o *Gradle Sync* (precisa de internet na primeira vez).
-2. Escolha um emulador/aparelho com **Android 12 (API 31) ou superior** e clique em **Run ▶**.
-3. Para testar o lembrete no Android 13+, aceite a permissão de notificações quando for pedida.
+## Pré-requisitos
 
-Não há chaves de API nem `.env`: os dados são simulados (mock) em memória e voltam ao estado inicial
-quando o app é fechado.
+- Android Studio compatível com Android Gradle Plugin 9.4.1 e Gradle Wrapper do projeto.
+- JDK 17 ou superior.
+- Android SDK Platform 37 instalado (compileSdk 37 e targetSdk 37).
+- Conexão com a internet.
+- Chave de API da Perenual: https://perenual.com/
 
-## Telas
+## Configuração da API Perenual
 
-### 1. Minhas Plantas (`MinhasPlantasActivity`)
-Duas abas (`TabLayout` + `ViewPager2`, cada aba é um `Fragment`):
-- **Minhas plantas** — resumo de quantas plantas estão *Saudáveis* (nada atrasado), em *Atenção*
-  (rega **ou** adubação atrasada) ou *Críticas* (rega **e** adubação atrasadas) e a lista com status e local.
-- **Locais** — as mesmas plantas agrupadas por local.
-- Tocar numa planta abre os detalhes (Intent explícita com o id da planta).
-- O botão **+** ainda não foi implementado e avisa isso ao usuário.
+1. Crie uma conta em https://perenual.com/ e acesse o painel da API para obter sua chave.
+2. Na raiz do projeto (mesma pasta do `settings.gradle.kts`), copie o arquivo `secrets.properties.example` e renomeie a cópia para `secrets.properties`.
+3. Abra `secrets.properties` e substitua `SUA_CHAVE_AQUI` pela chave obtida no painel da Perenual:
 
-### 2. Detalhes da planta (`DetalhesPlanta`)
-Cabeçalho com foto, nome, nome científico e tags, e duas abas:
-- **Visão geral** — contagens regressivas em tempo real para a próxima **rega** e a próxima **adubação**.
-  **Concluído** reinicia a contagem para o intervalo completo. O **sino** liga/desliga o lembrete (notificação).
-  Abaixo, o botão **Adicionar / Remover** a planta da coleção (ao adicionar, escolhe-se o local).
-- **Sobre a planta** — descrição, detalhes e **plantas similares**; tocar numa similar abre os detalhes
-  dela, onde dá para adicioná-la às suas plantas.
+   ```properties
+   PERENUAL_API_KEY=SUA_CHAVE_AQUI
+   ```
 
-## Arquitetura (resumo)
+4. O arquivo `secrets.properties` está listado no `.gitignore` e não deve ser enviado ao GitHub. O modelo `secrets.properties.example` pode permanecer versionado porque contém apenas o marcador, sem uma credencial real. Compartilhe a chave com o professor separadamente, conforme as instruções da disciplina.
+5. Sincronize o Gradle e execute o aplicativo.
 
-| Arquivo | Papel |
-|---|---|
-| `Planta.kt` | Modelos imutáveis (`Planta`, `Cuidado`, `DetalhesPlantaInfo`) e regras (status, contagem, adicionar/remover) |
-| `PlantasData.kt` | Dados simulados: catálogo de plantas; as que têm `local` formam a coleção |
-| `Lembretes.kt` / `LembreteReceiver.kt` | Notificações de rega/adubação (AlarmManager + BroadcastReceiver) |
-| `PlantasAdapter.kt` | `ListAdapter` + `DiffUtil` da lista (itens de planta e cabeçalhos de local) |
-| `*Fragment.kt`, `*PagerAdapter.kt` | Abas das duas telas |
-| `Insets.kt`, `UiExtensions.kt` | Edge-to-edge, formatação de tempo, imagem/placeholder |
+O app utiliza `GET /api/v2/species-list` para pesquisar espécies e `GET /api/v2/species/details/{id}` para consultar os detalhes. A chave é enviada no parâmetro `key` de cada requisição. As respostas são convertidas em modelos Kotlin por kotlinx.serialization. O aplicativo não registra a chave, URLs completas, parâmetros de autenticação, respostas integrais nem exceções de rede em logs.
 
-- **ViewBinding** em todo o projeto (sem `findViewById`); nos Fragments a referência é zerada em `onDestroyView`.
-- Modelos **imutáveis**: qualquer mudança usa `copy()` e grava a nova versão em `PlantasData`.
-- **Opcionais**: `local` (null = fora da coleção), `imagem` (null = placeholder), `ultimoRegistro` (null = nunca feito),
-  campos de `DetalhesPlantaInfo`.
-- Componentes XML reutilizáveis: `card_cuidado`, `item_contador`, `chip_tag`, `item_detalhe`, `item_planta_similar`.
+**Segurança:** a chave fica fora do controle de versão, mas uma chave incluída em um aplicativo cliente pode ser extraída do APK. Em um produto publicado, o ideal é intermediar as chamadas por um backend próprio e aplicar controles de uso.
 
-## Bibliotecas externas
+## Como compilar e executar
 
-- **AndroidX AppCompat / Activity KTX / Core KTX** — Activities, edge-to-edge, extensões Kotlin e notificações.
-- **Material Components** — `TabLayout`, `ShapeableImageView`, `ChipGroup`, `LinearProgressIndicator`,
-  `MaterialButton`, diálogos e o tema Material 3. Traz junto **Fragment**, **ViewPager2**, **RecyclerView** e **CoordinatorLayout**.
-- **ConstraintLayout** — dependência do template, não usada nos layouts atuais.
-- **JUnit** — testes unitários (`PlantaTest`): `./gradlew testDebugUnitTest`.
+1. Clone o repositório e abra a pasta `Projeto_Greenly` no Android Studio.
+2. Copie `secrets.properties.example` para `secrets.properties` e configure `PERENUAL_API_KEY` com sua chave real.
+3. Aguarde o Gradle Sync.
+4. Selecione um emulador ou dispositivo Android com API 26 ou superior.
+5. Execute a configuração `app` pelo botão **Run**.
 
-## Limitações conhecidas
+Pelo terminal, compile com:
 
-- Os dados não são salvos (ficam em memória). A persistência local fica para a etapa 2.
-- Os alarmes de lembrete são inexatos (o Android pode atrasar um pouco) e não sobrevivem a reinício do aparelho.
-- Plantas só do catálogo (Jibóia Branca, Renda Portuguesa, Avenca) usam um placeholder no lugar da foto.
+```bash
+./gradlew assembleDebug
+```
+
+No Windows:
+
+```bat
+gradlew.bat assembleDebug
+```
+
+## Fluxo do aplicativo
+
+1. **Minha coleção:** apresenta as plantas adicionadas e permite iniciar uma pesquisa.
+2. **Explorar plantas:** pesquisa o catálogo remoto da Perenual e apresenta estados de carregamento, erro, sucesso e resultado vazio.
+3. **Detalhes:** consulta os dados completos de uma espécie e permite adicioná-la ou removê-la da coleção.
+
+A coleção é mantida em memória durante a execução e volta a ficar vazia quando o processo do aplicativo é encerrado. A integração depende de conexão com a internet, chave válida e limites de uso da conta Perenual.
+
+## Segurança
+
+- Nunca versione `secrets.properties`, chaves ou senhas.
+- Não coloque credenciais em arquivos Kotlin, no Manifest ou no README.
+- Não registre a chave, URLs completas das requisições ou objetos de erro que possam conter parâmetros sensíveis.
+- Se uma credencial for publicada por engano, revogue-a no painel do provedor e gere outra.

@@ -1,40 +1,4 @@
 <resources>
-    <!-- Títulos de tela (Syne) -->
-    <style name="TextAppearance.Greenly.Titulo" parent="TextAppearance.Material3.HeadlineLarge">
-        <item name="android:fontFamily">@font/syne</item>
-        <item name="android:textColor">@color/texto_primario</item>
-        <item name="android:textSize">32sp</item>
-    </style>
-
-    <!-- Títulos de card -->
-    <style name="TextAppearance.Greenly.TituloCard" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:textColor">@color/texto_secundario</item>
-        <item name="android:textSize">22sp</item>
-    </style>
-
-    <!-- Rótulos, chips e números (JetBrains Mono) -->
-    <style name="TextAppearance.Greenly.Rotulo" parent="TextAppearance.Material3.BodyMedium">
-        <item name="android:fontFamily">@font/jetbrains_mono</item>
-        <item name="android:textColor">@color/texto_primario</item>
-        <item name="android:textSize">13sp</item>
-    </style>
-
-    <!-- Texto das abas (TabLayout) -->
-    <style name="TextAppearance.Greenly.Aba" parent="TextAppearance.Material3.LabelLarge">
-        <item name="android:fontFamily">@font/jetbrains_mono</item>
-        <item name="android:textSize">13sp</item>
-        <item name="textAllCaps">false</item>
-    </style>
-
-    <!-- Imagens da lista: cantos arredondados -->
-    <style name="ShapeAppearance.Greenly.Cantos" parent="">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">12dp</item>
-    </style>
-
-    <!-- Imagens circulares (plantas similares) -->
-    <style name="ShapeAppearance.Greenly.Circulo" parent="">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">50%</item>
-    </style>
+    <!-- Os estilos antigos de TextAppearance e ShapeAppearance foram removidos.
+         A tipografia e as formas são definidas diretamente nos componentes Compose. -->
 </resources>
