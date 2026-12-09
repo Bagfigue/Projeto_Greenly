@@ -14,23 +14,23 @@ Aplicativo Android para descobrir espécies de plantas e organizar uma coleção
 
 ## Pré-requisitos
 
-- Android Studio compatível com Android Gradle Plugin 9.4.1.
+- Android Studio compatível com Android Gradle Plugin 9.4.1 e Gradle Wrapper do projeto.
 - JDK 17 ou superior.
-- Android SDK 37 instalado.
+- Android SDK Platform 37 instalado (compileSdk 37 e targetSdk 37).
 - Conexão com a internet.
 - Chave de API da Perenual: https://perenual.com/
 
 ## Configuração da API Perenual
 
 1. Crie uma conta em https://perenual.com/ e acesse o painel da API para obter sua chave.
-2. Na raiz do projeto (mesma pasta do `settings.gradle.kts`), crie um arquivo chamado `secrets.properties`.
-3. Adicione a chave neste formato:
+2. Na raiz do projeto (mesma pasta do `settings.gradle.kts`), copie o arquivo `secrets.properties.example` e renomeie a cópia para `secrets.properties`.
+3. Abra `secrets.properties` e substitua `SUA_CHAVE_AQUI` pela chave obtida no painel da Perenual:
 
    ```properties
    PERENUAL_API_KEY=SUA_CHAVE_AQUI
    ```
 
-4. O arquivo `secrets.properties` já está listado no `.gitignore`. Não o envie ao GitHub. Compartilhe a chave com o professor separadamente, conforme as instruções da disciplina.
+4. O arquivo `secrets.properties` está listado no `.gitignore` e não deve ser enviado ao GitHub. O modelo `secrets.properties.example` pode permanecer versionado porque contém apenas o marcador, sem uma credencial real. Compartilhe a chave com o professor separadamente, conforme as instruções da disciplina.
 5. Sincronize o Gradle e execute o aplicativo.
 
 O app utiliza `GET /api/v2/species-list` para pesquisar espécies e `GET /api/v2/species/details/{id}` para consultar os detalhes. A chave é enviada no parâmetro `key` de cada requisição. As respostas são convertidas em modelos Kotlin por kotlinx.serialization. O aplicativo não registra a chave, URLs completas, parâmetros de autenticação, respostas integrais nem exceções de rede em logs.
@@ -40,7 +40,7 @@ O app utiliza `GET /api/v2/species-list` para pesquisar espécies e `GET /api/v2
 ## Como compilar e executar
 
 1. Clone o repositório e abra a pasta `Projeto_Greenly` no Android Studio.
-2. Crie `secrets.properties` e configure `PERENUAL_API_KEY` conforme a seção anterior.
+2. Copie `secrets.properties.example` para `secrets.properties` e configure `PERENUAL_API_KEY` com sua chave real.
 3. Aguarde o Gradle Sync.
 4. Selecione um emulador ou dispositivo Android com API 26 ou superior.
 5. Execute a configuração `app` pelo botão **Run**.
