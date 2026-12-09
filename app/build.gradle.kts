@@ -19,7 +19,7 @@ android {
     defaultConfig {
         applicationId = "com.bafigueiredo.greenly"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 2
         versionName = "2.0"
         buildConfigField("String", "PERENUAL_API_KEY", "\"$perenualKey\"")
